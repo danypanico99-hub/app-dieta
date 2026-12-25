@@ -1,0 +1,409 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f4f7f6;
+  color: #2d3436;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  color: #00b894;
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+
+main {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+form div {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #dfe6e9;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: #fdfdfd;
+}
+
+textarea {
+  resize: vertical;
+  margin-bottom: 10px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #00b894;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  background-color: #00b894;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+button:hover {
+  background-color: #00a383;
+}
+
+/* Menu a schede (Tabs) */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  justify-content: center;
+}
+
+.tab-btn {
+  width: auto;
+  margin-top: 0;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  background-color: #dfe6e9;
+  color: #2d3436;
+}
+
+.tab-btn.attivo {
+  background-color: #00b894;
+  color: white;
+}
+
+.nascosto {
+  display: none;
+}
+
+/* Navigazione giorni */
+.barra-data {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  background-color: #f8f9fa;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.btn-data {
+  width: auto;
+  margin-top: 0;
+  padding: 6px 12px;
+  background-color: #dfe6e9;
+  color: #2d3436;
+  font-size: 0.85rem;
+}
+
+.btn-data:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Riepilogo e barra calorie */
+.riepilogo-oggi {
+  background-color: #e8f8f5;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.riepilogo-testo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.barra-sfondo {
+  width: 100%;
+  height: 12px;
+  background-color: #d1f2eb;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.barra-riempimento {
+  height: 100%;
+  width: 0%;
+  background-color: #00b894;
+  transition: width 0.3s ease;
+}
+
+.riepilogo-macro {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #2d3436;
+}
+
+/* Contatore Acqua */
+.box-acqua {
+  background-color: #eef7fe;
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.acqua-testa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.acqua-pulsanti {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-acqua-piccolo {
+  width: auto;
+  margin-top: 0;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  background-color: #0984e3;
+}
+
+.btn-acqua-piccolo:hover {
+  background-color: #0770c2;
+}
+
+.barra-acqua-sfondo {
+  background-color: #d6eaf8;
+  margin-bottom: 0;
+  height: 8px;
+}
+
+.barra-acqua-riempimento {
+  background-color: #0984e3;
+}
+
+/* Pulsanti AI */
+.box-ai {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 8px !important;
+}
+
+.btn-ai {
+  background-color: #6c5ce7;
+  padding: 11px;
+  font-size: 0.85rem;
+  margin-top: 0;
+}
+
+.btn-ai:hover {
+  background-color: #5b4cc4;
+}
+
+.btn-foto {
+  background-color: #0984e3;
+}
+
+.btn-foto:hover {
+  background-color: #0770c2;
+}
+
+.stato-ai {
+  font-size: 0.85rem;
+  color: #6c5ce7;
+  margin-bottom: 14px;
+  min-height: 18px;
+  font-weight: 500;
+}
+
+/* Sezioni nel Profilo (Misure e API) */
+.box-misure, .box-api {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid #dfe6e9;
+}
+
+.box-api input {
+  margin-bottom: 10px;
+}
+
+.testo-piccolo {
+  font-size: 0.85rem;
+  color: #636e72;
+  margin-bottom: 10px;
+}
+
+.griglia-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.griglia-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+h3 {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  color: #2d3436;
+}
+
+/* Liste */
+.lista-contenitore {
+  margin-top: 24px;
+}
+
+.intestazione-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.intestazione-lista h3 {
+  margin-bottom: 0;
+}
+
+.btn-svuota {
+  width: auto;
+  margin-top: 0;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  background-color: #b2bec3;
+}
+
+.btn-svuota:hover {
+  background-color: #636e72;
+}
+
+#lista-pasti, #lista-dieta, #lista-misure {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.pasto-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  border-left: 4px solid #00b894;
+}
+
+.misura-item {
+  border-left-color: #6c5ce7;
+}
+
+.pasto-info small {
+  color: #636e72;
+  display: block;
+  margin-top: 2px;
+}
+
+.azioni-dieta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-segna {
+  width: auto;
+  margin-top: 0;
+  padding: 7px 10px;
+  background-color: #00b894;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.btn-elimina {
+  width: auto;
+  margin-top: 0;
+  padding: 6px 10px;
+  background-color: #ff7675;
+  font-size: 0.8rem;
+}
+
+.btn-elimina:hover {
+  background-color: #d63031;
+}
+/* Grafico e differenza peso */
+.btn-grafico {
+  background-color: #6c5ce7;
+  margin-top: 12px;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+.btn-grafico:hover {
+  background-color: #5b4cc4;
+}
+
+.box-grafico {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #dfe6e9;
+}
+
+.badge-diff {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+}
+
+.diff-meno {
+  background-color: #d1f2eb;
+  color: #008f72;
+}
+
+.diff-piu {
+  background-color: #fdebd0;
+  color: #d35400;
+}
+
+.diff-uguale {
+  background-color: #dfe6e9;
+  color: #636e72;
+}
